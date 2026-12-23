@@ -256,7 +256,7 @@
     
     <!-- Subtitle -->
     <text x="600" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="18" font-weight="400" fill="url(#subtitleGradient)" letter-spacing="0.3px">
-      Curated SaaS Platforms & Open-Source Projects for Kafka Connect Ecosystem
+      Curated SaaS Platforms &amp; Open-Source Projects for Kafka Connect Ecosystem
     </text>
     
     <!-- Badge row -->
