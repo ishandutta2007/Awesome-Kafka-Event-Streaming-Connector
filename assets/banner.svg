@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <!-- Gradient backgrounds -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="50%" style="stop-color:#161b22"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff"/>
+      <stop offset="50%" style="stop-color:#a371f7"/>
+      <stop offset="100%" style="stop-color:#f78166"/>
+    </linearGradient>
+    
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b949e"/>
+      <stop offset="100%" style="stop-color:#6e7681"/>
+    </linearGradient>
+    
+    <!-- Animated stream gradient -->
+    <linearGradient id="streamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:0"/>
+      <stop offset="20%" style="stop-color:#58a6ff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#a371f7;stop-opacity:1"/>
+      <stop offset="80%" style="stop-color:#f78166;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#f78166;stop-opacity:0"/>
+    </linearGradient>
+    
+    <!-- Glow filter for title -->
+    <filter id="titleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Particle gradient -->
+    <radialGradient id="particleGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+      <stop offset="70%" style="stop-color:#58a6ff;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#58a6ff;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Connector pulse gradient -->
+    <radialGradient id="pulseGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#a371f7;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#a371f7;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="280" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.5" opacity="0.3"/>
+  </pattern>
+  <rect width="1200" height="280" fill="url(#grid)"/>
+  
+  <!-- Animated streaming lines (background) -->
+  <g id="streamLines" opacity="0.15">
+    <line x1="-100" y1="60" x2="1300" y2="60" stroke="url(#streamGradient)" stroke-width="2">
+      <animate attributeName="x1" from="-200" to="1300" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="-100" to="1400" dur="8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="-100" y1="120" x2="1300" y2="120" stroke="url(#streamGradient)" stroke-width="1.5">
+      <animate attributeName="x1" from="-300" to="1200" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="-200" to="1300" dur="10s" repeatCount="indefinite"/>
+    </line>
+    <line x1="-100" y1="180" x2="1300" y2="180" stroke="url(#streamGradient)" stroke-width="2">
+      <animate attributeName="x1" from="-150" to="1350" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="-50" to="1450" dur="7s" repeatCount="indefinite"/>
+    </line>
+    <line x1="-100" y1="230" x2="1300" y2="230" stroke="url(#streamGradient)" stroke-width="1">
+      <animate attributeName="x1" from="-250" to="1250" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="-150" to="1350" dur="12s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  
+  <!-- Floating particles -->
+  <g id="particles">
+    <!-- Particle 1 -->
+    <circle cx="150" cy="80" r="3" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="80;50;80;110;80" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="150;180;150;120;150" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;1;0.3;0.6;0.3" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 2 -->
+    <circle cx="350" cy="160" r="2.5" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="160;130;160;190;160" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="350;380;350;320;350" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.2;0.8;0.2;0.5;0.2" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 3 -->
+    <circle cx="550" cy="50" r="2" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="50;30;50;70;50" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="550;580;550;520;550" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;1;0.4;0.7;0.4" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 4 -->
+    <circle cx="750" cy="170" r="3.5" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="170;140;170;200;170" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="750;780;750;720;750" dur="7.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;0.9;0.3;0.6;0.3" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 5 -->
+    <circle cx="950" cy="70" r="2.5" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="70;40;70;100;70" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="950;980;950;920;950" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.2;0.8;0.2;0.5;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 6 -->
+    <circle cx="1050" cy="200" r="3" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="200;170;200;230;200" dur="7.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="1050;1080;1050;1020;1050" dur="8.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;1;0.3;0.7;0.3" dur="6.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 7 -->
+    <circle cx="200" cy="220" r="2" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="220;190;220;250;220" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="200;230;200;170;200" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;0.9;0.4;0.6;0.4" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 8 -->
+    <circle cx="450" cy="240" r="2.5" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="240;210;240;260;240" dur="5.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="450;480;450;420;450" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.2;0.7;0.2;0.5;0.2" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 9 -->
+    <circle cx="650" cy="40" r="3" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="40;20;40;60;40" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="650;680;650;620;650" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.3;1;0.3;0.7;0.3" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Particle 10 -->
+    <circle cx="850" cy="100" r="2" fill="url(#particleGradient)">
+      <animate attributeName="cy" values="100;70;100;130;100" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="cx" values="850;880;850;820;850" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <animate attributeName="opacity" values="0.4;0.8;0.4;0.6;0.4" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Animated connector nodes (representing Kafka connectors) -->
+  <g id="connectorNodes">
+    <!-- Node 1 - Source -->
+    <g>
+      <circle cx="200" cy="140" r="12" fill="#161b22" stroke="#58a6ff" stroke-width="2" opacity="0.8">
+        <animate attributeName="r" values="12;16;12" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="200" cy="140" r="6" fill="#58a6ff" opacity="0.9">
+        <animate attributeName="r" values="6;9;6" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Pulse ring -->
+      <circle cx="200" cy="140" r="12" fill="none" stroke="url(#pulseGradient)" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="12;35;12" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    
+    <!-- Node 2 - Kafka -->
+    <g>
+      <circle cx="600" cy="140" r="18" fill="#161b22" stroke="#a371f7" stroke-width="2.5" opacity="0.9">
+        <animate attributeName="r" values="18;22;18" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="600" cy="140" r="9" fill="#a371f7" opacity="0.95">
+        <animate attributeName="r" values="9;12;9" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Pulse ring -->
+      <circle cx="600" cy="140" r="18" fill="none" stroke="#a371f7" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="18;50;18" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.5;0" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    
+    <!-- Node 3 - Sink -->
+    <g>
+      <circle cx="1000" cy="140" r="12" fill="#161b22" stroke="#f78166" stroke-width="2" opacity="0.8">
+        <animate attributeName="r" values="12;16;12" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1000" cy="140" r="6" fill="#f78166" opacity="0.9">
+        <animate attributeName="r" values="6;9;6" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Pulse ring -->
+      <circle cx="1000" cy="140" r="12" fill="none" stroke="#f78166" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="12;35;12" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+  
+  <!-- Animated flow lines between nodes -->
+  <g id="flowLines" stroke-linecap="round" opacity="0.6">
+    <!-- Flow 1: Source to Kafka -->
+    <path d="M212,140 Q406,140 582,140" fill="none" stroke="url(#streamGradient)" stroke-width="3" stroke-dasharray="15,10">
+      <animate attributeName="stroke-dashoffset" from="0" to="-50" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <!-- Flow 2: Kafka to Sink -->
+    <path d="M618,140 Q809,140 988,140" fill="none" stroke="url(#streamGradient)" stroke-width="3" stroke-dasharray="15,10">
+      <animate attributeName="stroke-dashoffset" from="0" to="-50" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- Data packets flowing -->
+  <g id="dataPackets">
+    <!-- Packet 1 -->
+    <rect x="212" y="132" width="12" height="12" rx="2" fill="#58a6ff" opacity="0.9">
+      <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#flowPath1"/>
+      </animateMotion>
+    </rect>
+    <!-- Packet 2 -->
+    <rect x="212" y="132" width="10" height="10" rx="2" fill="#a371f7" opacity="0.8">
+      <animateMotion dur="3.5s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#flowPath1"/>
+      </animateMotion>
+    </rect>
+    <!-- Packet 3 -->
+    <rect x="618" y="132" width="12" height="12" rx="2" fill="#a371f7" opacity="0.9">
+      <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#flowPath2"/>
+      </animateMotion>
+    </rect>
+    <!-- Packet 4 -->
+    <rect x="618" y="132" width="10" height="10" rx="2" fill="#f78166" opacity="0.8">
+      <animateMotion dur="3.5s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#flowPath2"/>
+      </animateMotion>
+    </rect>
+  </g>
+  
+  <!-- Hidden paths for packet animation -->
+  <path id="flowPath1" d="M212,138 Q406,138 582,138" fill="none" stroke="none"/>
+  <path id="flowPath2" d="M618,138 Q809,138 988,138" fill="none" stroke="none"/>
+  
+  <!-- Title and Subtitle (FOREGROUND - highest z-index) -->
+  <g id="foreground" style="pointer-events:none;">
+    <!-- Title -->
+    <text x="600" y="105" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="42" font-weight="800" fill="url(#titleGradient)" filter="url(#titleGlow)" letter-spacing="-0.5px">
+      Awesome Kafka Event Streaming Connectors
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="148" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="18" font-weight="400" fill="url(#subtitleGradient)" letter-spacing="0.3px">
+      Curated SaaS Platforms & Open-Source Projects for Kafka Connect Ecosystem
+    </text>
+    
+    <!-- Badge row -->
+    <g transform="translate(600, 185)">
+      <!-- Badge 1 -->
+      <g transform="translate(-200, 0)">
+        <rect x="-55" y="-14" width="110" height="28" rx="14" fill="#21262d" stroke="#30363d" stroke-width="1" opacity="0.95"/>
+        <text x="0" y="5" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#58a6ff">🌟 1.2k+ Stars</text>
+      </g>
+      <!-- Badge 2 -->
+      <g transform="translate(0, 0)">
+        <rect x="-70" y="-14" width="140" height="28" rx="14" fill="#21262d" stroke="#30363d" stroke-width="1" opacity="0.95"/>
+        <text x="0" y="5" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#a371f7">🔌 8+ Connectors</text>
+      </g>
+      <!-- Badge 3 -->
+      <g transform="translate(200, 0)">
+        <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#21262d" stroke="#30363d" stroke-width="1" opacity="0.95"/>
+        <text x="0" y="5" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#f78166">📦 3 Categories</text>
+      </g>
+    </g>
+    
+    <!-- Last updated -->
+    <text x="600" y="245" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#484f58">
+      Last updated: December 2026 • Community-curated • PRs welcome
+    </text>
+  </g>
+</svg>

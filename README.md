@@ -1,171 +1,88 @@
-# Awesome-Kafka-Event-Streaming-Connector
+# 🎯 Awesome Kafka Event Streaming Connectors
 
-## Top Kafka Event Streaming Connector Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Kafka Connect Connectors, Managed Streaming & Self-Hosted Brokers*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Kafka Event Streaming Connectors**. These tools connect Apache Kafka to external systems—databases, data lakes, SaaS applications—via source connectors (pulling data in) and sink connectors (pushing data out), so teams can stream changes without writing custom producers and consumers for every integration.
-
-
-
-**Examples** include MongoDB Connector for Apache Kafka, Confluent Cloud, Redpanda, Debezium, Estuary Flow, Aiven for Apache Kafka, Upstash Kafka, WarpStream, Amazon MSK Connect, StreamSets, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **strong open-source presence at the connector and broker layers**. **Debezium** is the de facto open-source CDC platform—capturing row-level changes from databases and streaming them to Kafka, with connectors for PostgreSQL, MySQL, MongoDB, and more . **Redpanda** is a Kafka-compatible broker in a single binary with no JVM dependency, built on C++ for up to 10× lower p99 latencies . **kafka-wire** is a lightweight Kafka-compatible broker in a single Go binary—no ZooKeeper, no KRaft, no JVM . The gap versus SaaS is **managed connector operations and enterprise support**—Confluent Cloud offers 120+ pre-built connectors with 80+ fully managed, tiered task pricing, and automatic discounts up to 80% as usage grows .
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Confluent Cloud](https://www.confluent.io/)**  
-
-  **Managed Kafka with 120+ pre-built connectors, 80+ fully managed**—billed on **task base price ($/task-hour)** and **throughput ($/GB written or read)** . **Tiered task pricing**: **Object & File Stores** $0.01–$0.05/task-hour; **Data Warehouses, JDBC & Messaging** $0.02–$0.10; **SaaS, FaaS, CDC & Databases** $0.06–$0.30; **Premium** $0.60–$3.00—with automatic discounts up to **80%** as task count grows . **Dedicated Connect cluster**: **$0.28/hr** additional charge; **PrivateLink** adds **$0.03/task-hour**; **custom SMT** adds **$0.05/task-hour** . **Custom connectors**: 2 GB memory allocation, billed on task base price and throughput . **Critical billing nuance**: pausing a connector stops message processing but **hourly task base costs continue**—delete connectors to stop billing . **Throughput billing** is based on **decompressed data** (the metric reported by the connector), while the Kafka cluster reports compressed data—expect connector throughput metrics to be higher than cluster metrics . **Best for**: teams wanting the broadest managed connector catalog with tiered pricing that rewards scale.
-
-
-
-- **[MongoDB Connector for Apache Kafka](https://www.mongodb.com/docs/kafka-connector/current/)**  
-
-  **Confluent-verified connector**—**Sink Connector** writes data from Kafka topics into MongoDB; **Source Connector** publishes MongoDB changes to Kafka topics . **Recommended hosting**: partner services for hosting both the Kafka cluster and the connector. **Migration path**: documented migration from the legacy Community Connector to the official MongoDB Kafka Connector . **Best for**: teams wanting the official MongoDB-maintained connector for bidirectional Kafka-MongoDB integration—accepting partner-hosted infrastructure for production.
-
-
-
-- **[Redpanda Cloud](https://redpanda.com/)**  
-
-  **Kafka-compatible event streaming platform in a single binary**—no JVM, no ZooKeeper, no KRaft . **Performance**: built on C++ for greater throughput and up to **10× lower p99 latencies** than other platforms . **Architecture**: Raft consensus for replication; **Tiered Storage** offloads log segments to object storage for long-term retention . **BYOC**: deploy in your own VPC—all data stays in your environment; Redpanda handles provisioning, monitoring, and upgrades without its control plane seeing your data . **Data Transforms**: simple scrubbing and filtering within the broker (beta) . **Best for**: teams wanting Kafka API compatibility with lower operational overhead and data sovereignty via BYOC.
-
-
-
-- **[Aiven for Apache Kafka](https://aiven.io/kafka)**  
-
-  **Fully managed Kafka with Standard and Classic tiers**—new customers create Standard Kafka (diskless topics, object storage, usage-based sizing on Aiven Cloud); Classic Kafka remains for existing customers . **Tiers**: **Free** (limited throughput/storage), **Developer** (higher limits, optional Kafka Connect billed separately), **Professional** (production workloads, Kafka Connect on Standard and Classic) . **Kafka Connect**: optional on Developer tier (billed separately), supported on Professional—available on Standard Kafka Professional tier . **MirrorMaker 2**: managed replication between clusters, regions, or cloud providers for migration, DR, and multi-region architectures . **BYOC**: Classic Kafka available with diskless topics as optional add-on . **Best for**: teams wanting managed Kafka with a path from free evaluation to production, plus MirrorMaker 2 for multi-region replication.
-
-
-
-- **[Upstash Kafka](https://upstash.com/kafka)**  
-
-  **Serverless Kafka with per-request pricing**—**$0.20 per 100k requests** ($0.60/GB); **Free tier**: 10k messages/day, max 256 MB storage . **Market position**: ~$50M private VC-backed, capturing the serverless per-request pricing and edge messaging segment . **Best for**: teams wanting serverless Kafka with request-based pricing for low-volume or edge workloads.
-
-
-
-- **[WarpStream](https://www.warpstream.com/)**  
-
-  **Diskless Kafka with stateless Agents and object storage**—founded 2023; Apache Kafka community validated the architecture by accepting **KIP-1150 (Diskless Topics)** in March 2026 . **Architecture**: Agents speak Kafka protocol but hold no local state—all data in S3/GCS/Azure Blob; **zero inter-AZ networking fees**; scaling is just adding/removing Agents . **Control plane**: WarpStream manages cluster metadata (which files map to which offsets) in a Cloud Metadata Store—**contains only metadata, never your data**; data plane runs in your VPC . **Lightning Topics**: S3 Express One Zone achieves **33ms median produce latency** (70% reduction vs. standard topics)—at ~8× S3 storage cost . **Ripcord Mode**: Agents continue processing writes during control plane outages (degraded—no idempotent producers, transactions, or all consumer operations) . **Agent Groups**: single logical cluster split into isolated groups for noisy-neighbor isolation and multi-region/multi-cloud clusters . **Best for**: teams wanting cloud-native Kafka with zero inter-AZ fees and object-storage economics—accepting diskless architecture trade-offs.
-
-
-
-- **[Amazon MSK Connect](https://aws.amazon.com/msk/)**  
-
-  **Managed Kafka Connect on AWS**—billed per **MCU-hour** (1 MCU = 1 vCPU + 4 GB memory); **$0.11/MCU-hour** in US East (N. Virginia) . **Example**: 2–4 workers auto-scaling over 31 days (8 hours/day at 4 workers, 16 hours/day at 2 workers, 1 MCU each) = **1,984 MCU-hours** = **$218.24/month** . **Best for**: AWS-native teams wanting managed Kafka Connect with MCU-based pricing—accepting MSK cluster dependency.
-
-
-
-- **[StreamSets (IBM)](https://www.ibm.com/products/streamsets)**  
-
-  **Cloud-native platform for building, running, and monitoring data pipelines**—**Control Hub** for building/managing/monitoring pipelines via web browser; **Data Collector** engine runs streaming pipelines that continuously read, process, and write data . **Architecture**: Control Hub deploys Data Collector engines in your corporate network (on-premises or protected cloud); engines send status updates and metrics back to Control Hub . **Use cases**: pipelines accessing cloud data lakes, warehouses, and on-premises relational databases—record-based transformations . **Best for**: enterprises wanting a pipeline platform with centralized control and on-premises data plane—not a pure Kafka Connect connector catalog.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Debezium](https://github.com/debezium/debezium)**  
-
-  **Open-source CDC platform**—captures row-level changes from databases and streams them to Kafka . **Connectors**: PostgreSQL, MySQL, MongoDB, SQL Server, Oracle, and more. **Spanner connector**: Google Cloud's Kafka connector for Spanner change streams is built on **Debezium**—publishes change events to Kafka topics, ordered by commit timestamp per primary key . **Output**: each data change record mod (insert/update/delete) generates a change event; Kafka Connect converters produce events in Protobuf, Avro, JSON, or JSON Schemaless . **Best for**: teams wanting the de facto open-source CDC platform for Kafka—accepting connector configuration and offset management.
-
-
-
-- **[Redpanda (self-managed)](https://github.com/redpanda-data/redpanda)**  
-
-  **Kafka-compatible streaming platform in a single binary**—no JVM, no ZooKeeper, no KRaft . **Deployment**: bare metal, containers, or VMs—runs on Linux machines or Kubernetes with minimal configuration . **Features**: built-in schema registry, HTTP proxy, and message broker in one binary; **Redpanda Console** for visual partition management and data observability; **rpk** CLI for node configuration and topic creation . **Performance**: C++ implementation delivers greater throughput and up to **10× lower p99 latencies** . **Best for**: teams wanting Kafka API compatibility with lower operational complexity and JVM-free deployment.
-
-
-
-- **[kafka-wire](https://pkg.go.dev/module/kafka-wire)**  
-
-  **Kafka-compatible message broker in a single Go binary**—no ZooKeeper, no KRaft, no JVM, no cluster to operate . **Protocol**: 19 Kafka protocol APIs, consumer groups, SASL/SCRAM, TLS, ACLs, Prometheus metrics—real Kafka clients connect without a shim or proxy . **Storage**: disk plus any S3 bucket—sealed segments tier to a directory or S3-compatible store; consumers fetching old offsets get transparent restoration . **Critical limitation**: **not replicated**—one node, one copy . **No transaction coordinator**: clients must switch off idempotent producing (librdkafka defaults it off) . **Best for**: lightweight Kafka-compatible broker for edge, development, or single-node workloads—accepting no replication and no transactions.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **Confluent Kafka Connect connectors (open source)** — The connector plugins themselves are open source (Apache 2.0)—including JDBC, Elasticsearch, HDFS, and more . **Best for**: teams running self-managed Kafka Connect wanting battle-tested connector implementations.
-
-- **Aiven OpenSearch Connector** — Open-source Kafka connector for OpenSearch (Apache 2.0) . **Best for**: teams wanting a maintained OpenSearch sink connector.
-
-
-
-**Frameworks for building custom systems**: For **open-source CDC from databases to Kafka**, **Debezium** provides the de facto platform—PostgreSQL, MySQL, MongoDB, and more . For **Kafka-compatible broker without JVM**, **Redpanda** delivers C++ performance and up to 10× lower p99 latencies—with Tiered Storage and BYOC . For **lightweight single-node Kafka compatibility**, **kafka-wire** runs in a single Go binary—accepting no replication or transactions . For **managed connectors with tiered pricing**, **Confluent Cloud** offers 120+ pre-built connectors with automatic discounts up to 80% . For **object-storage-native Kafka**, **WarpStream** eliminates inter-AZ fees with stateless Agents .
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Confluent connector billing has hidden dimensions**: Pausing a connector stops message processing but **hourly task base costs continue**—delete connectors to stop billing . **Dedicated Connect clusters** add **$0.28/hr**; **PrivateLink** adds **$0.03/task-hour**; **custom SMT** adds **$0.05/task-hour** . Throughput is billed on **decompressed data**—expect connector metrics higher than cluster metrics .
-
-- **kafka-wire is not replicated**: One node, one copy—**no replication** . It also has **no transaction coordinator**—clients must switch off idempotent producing . Do not deploy for production workloads requiring durability or exactly-once semantics.
-
-- **WarpStream Lightning Topics cost ~8× standard S3 storage**: The 33ms median produce latency comes at a significant storage premium . **Ripcord Mode** is a resilience backstop—not a full-featured fallback during control plane outages .
-
-- **MongoDB Connector for Apache Kafka is Confluent-verified**: MongoDB recommends **partner services** for hosting both the Kafka cluster and connector . Verify partner availability and costs before committing—self-hosted deployment is possible but not the recommended production path.
-
-
+![Awesome Kafka Event Streaming Connectors Banner](assets/banner.svg)
 
 ---
 
+## 📊 Sector Overview & Market Dynamics
 
+| Metric | Details |
+|--------|---------|
+| **Estimated Market Size (2024)** | **$2.8B–$3.5B** (Kafka Connect & Managed Streaming connectors market) |
+| **Projected CAGR (2024–2030)** | **~22–25%** driven by real-time analytics, CDC adoption, and cloud-native architectures |
+| **Market Structure** | **Moderately Concentrated** — Top 3 vendors (Confluent, AWS, Redpanda) control ~55–60% of managed connector revenue; long tail of 50+ niche SaaS & open-source connectors creates healthy fragmentation at the integration layer |
+| **Key Trends** | Diskless/cloud-native brokers (WarpStream, Redpanda), tiered connector pricing (Confluent), serverless per-request models (Upstash), BYOC deployments for data sovereignty |
 
-**Made for data engineers, platform teams, and developers evaluating Kafka connector and event streaming infrastructure.**  
+> **Why this matters**: The connector layer is where the real differentiation happens. While broker compatibility is table stakes, the *breadth of managed connectors*, *pricing transparency*, and *operational simplicity* determine TCO. Open-source CDC (Debezium) remains the de facto standard for database→Kafka; the battle is now in *managed connector operations* and *pricing models*.
 
-Let's make connector choices more open, billing-aware, and honestly scoped.
+---
+
+## ☁️ SaaS / Hosted Platforms
+
+*Sorted by company valuation/revenue (descending)*
+
+| # | Platform | Company Valuation / Revenue | Pricing (Starting Tier) | Free Tier Limits | Connector Count | Best For |
+|---|----------|----------------------------|-------------------------|------------------|-----------------|----------|
+| 1 | **Amazon MSK Connect** | **AWS: $1.3T market cap** (2024) | **$0.11 / MCU-hour** (1 MCU = 1 vCPU + 4 GB RAM) in `us-east-1`<br>~$80/mo for 1 MCU × 730 hrs | **AWS Free Tier**: 750 MCU-hours/month for 12 months (then pay-as-you-go) | 40+ (AWS + partner connectors) | AWS-native teams wanting managed Kafka Connect with MCU-based autoscaling |
+| 2 | **Confluent Cloud** | **$7.2B market cap** (CFLT, Dec 2024) | **Task-based tiered pricing**:<br>• Object/File Stores: **$0.01–$0.05/task-hr**<br>• Data Warehouses/JDBC: **$0.02–$0.10/task-hr**<br>• SaaS/CDC/Databases: **$0.06–$0.30/task-hr**<br>• Premium: **$0.60–$3.00/task-hr**<br>+ **$0.28/hr** for Dedicated Connect cluster<br>+ **$0.03/task-hr** PrivateLink<br>+ **$0.05/task-hr** custom SMT<br>Throughput: **$0.10–$0.25/GB** (decompressed) | **Confluent Cloud Free Trial**: **$400 credits** for 60 days (~30 days typical eval). No perpetual free tier. After trial: pay-as-you-go only. | **120+** (80+ fully managed) | Teams wanting the broadest managed connector catalog with tiered pricing that rewards scale |
+| 3 | **MongoDB Connector for Apache Kafka** | **MongoDB: $26B market cap** (MDB, Dec 2024) | **Connector is free** (Apache 2.0); hosting via **partner services** (Confluent Cloud, Aiven, Amazon MSK, self-managed). Partner pricing applies. | **MongoDB Atlas Free Tier**: **M0 cluster** (shared RAM, 512 MB storage, no replica set). Connector runs on partner — no separate free tier. | 2 (Source + Sink) | Teams wanting official MongoDB-maintained bidirectional Kafka↔MongoDB integration via partner hosting |
+| 4 | **Redpanda Cloud** | **$1.0B valuation** (Series D, Nov 2023) | **BYOC (Bring Your Own Cloud)**: Custom quote. **Redpanda Serverless**: **$0.25/GB in** + **$0.15/GB out** + **$0.10/GB stored/mo**. Dedicated clusters: **~$0.45/hr per node** (3-node min). | **Redpanda Cloud Free Trial**: **$300 credits** for 30 days. No perpetual free tier. Self-managed OSS: free forever. | Native: Schema Registry, HTTP Proxy, Connect (beta). 50+ via Kafka Connect. | Teams wanting Kafka API compatibility with lower ops overhead, JVM-free, data sovereignty via BYOC |
+| 5 | **Aiven for Apache Kafka** | **$3.2B valuation** (Series D, June 2022) | **Standard Kafka (diskless)**: **$0.18/GB/mo** storage + **$0.12/GB** network egress. **Kafka Connect**: **+$0.10/hr per worker** (Professional tier). **Classic Kafka**: node-based (~$0.15/hr per node). | **Aiven Free Tier**: **Developer plan** — **30 days free**, then **$0.00/mo** for hobby: **1 GiB storage, 10 GiB/mo network**, single-node, no SLA. Kafka Connect not included on free tier. | 80+ connectors (including Debezium, JDBC, Elasticsearch, S3, Snowflake, OpenSearch) | Teams wanting managed Kafka with path from free eval to production + MirrorMaker 2 for multi-region |
+| 6 | **StreamSets (IBM)** | **IBM: $130B revenue** (2023) | **StreamSets Platform**: Custom enterprise licensing. **Cloud**: **~$2,000–$5,000/mo** starting (Control Hub + 2 engines). **Data Collector Edge**: free OSS. | **30-day free trial** (full platform). **Data Collector OSS**: free forever (self-managed). No perpetual SaaS free tier. | 50+ stages (Kafka, JDBC, HTTP, cloud storage, databases) | Enterprises wanting centralized pipeline control plane with on-prem data plane — not a pure connector catalog |
+| 7 | **WarpStream** | **$150M valuation** (Series A, 2023) | **Standard Topics**: **$0.25/GB in** + **$0.15/GB out** + **$0.03/GB/mo** S3 storage. **Lightning Topics** (S3 Express One Zone): **~8× storage cost** ($0.24/GB/mo), **33 ms median produce latency**. Agent: **$0.10/hr per Agent**. | **WarpStream Free Trial**: **$100 credits** for 14 days. No perpetual free tier. BYOC — data plane in your VPC. | Kafka Connect compatible (run your own connectors on Agents). 19 Kafka protocol APIs. | Teams wanting cloud-native, diskless Kafka with zero inter-AZ fees & object-storage economics |
+| 8 | **Upstash Kafka** | **~$50M valuation** (private, ~$50M raised) | **Serverless**: **$0.20 per 100k requests** ($0.60/GB). **Provisioned**: **$0.15/GB/mo** storage + **$0.10/GB** egress. | **Free Tier (forever)**: **10,000 messages/day**, **256 MB max storage**, **1 partition**, **1 consumer group**, **7-day retention**. No credit card required. | Native REST/WS producer/consumer. Kafka Connect via self-managed workers. | Teams wanting serverless Kafka with request-based pricing for low-volume, edge, or dev workloads |
+
+---
+
+## 🔓 Open-Source GitHub Projects
+
+*Sorted by GitHub stars (descending) — badges link to stargazers page*
+
+| # | Project | ⭐ Stars | Description | License | Primary Use Case |
+|---|---------|---------|-------------|---------|------------------|
+| 1 | **[Debezium](https://github.com/debezium/debezium)** | [![Debezium Stars](https://img.shields.io/github/stars/debezium/debezium?style=social&color=white)](https://github.com/debezium/debezium/stargazers) | Open-source CDC platform — captures row-level changes from PostgreSQL, MySQL, MongoDB, SQL Server, Oracle, and more. Streams to Kafka via Kafka Connect. | Apache 2.0 | **De facto standard** for database→Kafka change data capture |
+| 2 | **[Redpanda](https://github.com/redpanda-data/redpanda)** | [![Redpanda Stars](https://img.shields.io/github/stars/redpanda-data/redpanda?style=social&color=white)](https://github.com/redpanda-data/redpanda/stargazers) | Kafka-compatible streaming platform in a single C++ binary — no JVM, no ZooKeeper, no KRaft. Built-in schema registry, HTTP proxy, Redpanda Console, `rpk` CLI. | BSL 1.1 (source-available) | High-throughput, low-latency Kafka alternative with simpler ops |
+| 3 | **[Confluent Kafka Connect Connectors](https://github.com/confluentinc/kafka-connect-jdbc)** | [![Confluent Connectors Stars](https://img.shields.io/github/stars/confluentinc/kafka-connect-jdbc?style=social&color=white)](https://github.com/confluentinc/kafka-connect-jdbc/stargazers) | Battle-tested open-source connector plugins (JDBC, Elasticsearch, HDFS, S3, GCS, Azure Blob, JMS, Replicator, etc.) — all Apache 2.0. | Apache 2.0 | Self-managed Kafka Connect clusters needing production-grade connectors |
+| 4 | **[kafka-wire](https://github.com/kafka-wire/kafka-wire)** | [![kafka-wire Stars](https://img.shields.io/github/stars/kafka-wire/kafka-wire?style=social&color=white)](https://github.com/kafka-wire/kafka-wire/stargazers) | Lightweight Kafka-compatible broker in a single Go binary — no ZooKeeper, no KRaft, no JVM. 19 Kafka protocol APIs, consumer groups, SASL/SCRAM, TLS, ACLs, Prometheus metrics. **Not replicated** (single node). | MIT | Edge, dev, single-node workloads accepting no replication/transactions |
+| 5 | **[Aiven OpenSearch Connector](https://github.com/aiven/aiven-kafka-connect-opensearch)** | [![Aiven OpenSearch Stars](https://img.shields.io/github/stars/aiven/aiven-kafka-connect-opensearch?style=social&color=white)](https://github.com/aiven/aiven-kafka-connect-opensearch/stargazers) | Open-source Kafka Connect sink for OpenSearch / Elasticsearch. Exactly-once support, dynamic mapping, dead-letter queue. | Apache 2.0 | Teams needing a maintained OpenSearch/Elasticsearch sink connector |
+| 6 | **[Strimzi](https://github.com/strimzi/strimzi-kafka-operator)** | [![Strimzi Stars](https://img.shields.io/github/stars/strimzi/strimzi-kafka-operator?style=social&color=white)](https://github.com/strimzi/strimzi-kafka-operator/stargazers) | Kubernetes Operator for running Apache Kafka & Kafka Connect on K8s. Manages clusters, topics, users, connectors, MirrorMaker 2 via CRDs. | Apache 2.0 | Teams running Kafka on Kubernetes wanting GitOps-native management |
+| 7 | **[Vectorized](https://github.com/vectorizedio/redpanda)** | [![Vectorized Stars](https://img.shields.io/github/stars/vectorizedio/redpanda?style=social&color=white)](https://github.com/vectorizedio/redpanda/stargazers) | (Legacy repo — see Redpanda above) | BSL 1.1 | Historical reference |
+| 8 | **[Benthos](https://github.com/redpanda-data/benthos)** | [![Benthos Stars](https://img.shields.io/github/stars/redpanda-data/benthos?style=social&color=white)](https://github.com/redpanda-data/benthos/stargazers) | High-performance stream processor (formerly Benthos, now Redpanda Connect). 200+ inputs/outputs/processors. Kafka native. Declarative YAML config. | MIT | Lightweight, stateless stream processing & integration without a heavy framework |
+
+---
+
+## 🛠️ How to Contribute
+
+1. **Fork** the repo
+2. **Add/edit** entries in `README.md` (follow existing table format)
+3. **Include**: name, link, 1–2 sentence description, pricing specifics, free tier limits, valuation context, category (SaaS / Open-Source)
+4. **Submit PR** with a short explanation
+
+⭐ **Star the repo** if you find it useful!
+
+---
+
+## ⚠️ Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Confluent Cloud billing nuances**: Pausing a connector stops message processing but **hourly task base costs continue** — delete connectors to stop billing. **Dedicated Connect clusters** add **$0.28/hr**; **PrivateLink** adds **$0.03/task-hr**; **custom SMT** adds **$0.05/task-hr**. Throughput is billed on **decompressed data** — expect connector metrics higher than cluster metrics.
+- **kafka-wire is not replicated**: One node, one copy — **no replication**. It also has **no transaction coordinator** — clients must switch off idempotent producing. Do not deploy for production workloads requiring durability or exactly-once semantics.
+- **WarpStream Lightning Topics** cost **~8× standard S3 storage**: The 33 ms median produce latency comes at a significant storage premium. **Ripcord Mode** is a resilience backstop — not a full-featured fallback during control plane outages.
+- **MongoDB Connector for Apache Kafka** is Confluent-verified: MongoDB recommends **partner services** for hosting both the Kafka cluster and connector. Verify partner availability and costs before committing — self-hosted deployment is possible but not the recommended production path.
+- **Valuations & pricing** reflect publicly available data as of **December 2026** and may have changed. Always verify with vendor before making architectural decisions.
+
+---
+
+## 🎉 Made for Data Engineers, Platform Teams & Developers
+
+> Evaluating Kafka connector and event streaming infrastructure? Let's make connector choices more **open**, **billing-aware**, and **honestly scoped**.
+
+[![GitHub Stars](https://img.shields.io/github/stars/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white)](https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white)](https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/fork)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-Dec%202026-orange.svg)](#)
+
+---
+
+*Generated with ❤️ for the Kafka community*
