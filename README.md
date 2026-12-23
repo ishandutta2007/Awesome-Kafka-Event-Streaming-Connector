@@ -2,6 +2,15 @@
 
 ![Awesome Kafka Event Streaming Connectors Banner](assets/banner.svg)
 
+<!-- Badges -->
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/fork"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
+
 ---
 
 ## 📊 Sector Overview & Market Dynamics
@@ -73,12 +82,30 @@
 
 ---
 
+## 🌟 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Kafka-Event-Streaming-Connector&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Kafka-Event-Streaming-Connector&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Kafka-Event-Streaming-Connector&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Kafka-Event-Streaming-Connector&type=date&legend=top-left)
+
+---
+
+## 💖 Support
+
+If you find this curated list helpful, please consider:
+
+- ⭐ **Starring** the repository
+- 🍴 **Forking** and contributing your favorite connectors
+- 📢 **Sharing** with your team and network
+- ☕ **Buying me a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+> Thank you for being part of the Kafka community! Your support keeps this list fresh, accurate, and useful for everyone evaluating event streaming infrastructure.
+
+---
+
 ## 🎉 Made for Data Engineers, Platform Teams & Developers
 
 > Evaluating Kafka connector and event streaming infrastructure? Let's make connector choices more **open**, **billing-aware**, and **honestly scoped**.
 
-[![GitHub Stars](https://img.shields.io/github/stars/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white)](https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white)](https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/fork)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-Dec%202026-orange.svg)](#)
