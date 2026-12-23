@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
   <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white" /></a>
+  <a href="https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector"><img alt="GitHub_Stars" src="https://img.shields.io/github/stars/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white" /></a>
   <a href="https://github.com/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector/fork"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/ishandutta2007/Awesome-Kafka-Event-Streaming-Connector?style=social&color=white" /></a>
   <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
 </p>
@@ -45,9 +45,9 @@
 
 ## 🔓 Open-Source GitHub Projects
 
-*Sorted by GitHub stars (descending) — badges link to stargazers page*
+*Sorted by GitHub_Stars (descending) — badges link to stargazers page*
 
-| # | Project | ⭐ Stars | Description | License | Primary Use Case |
+| # | Project | ⭐ GitHub_Stars | Description | License | Primary Use Case |
 |---|---------|---------|-------------|---------|------------------|
 | 1 | **[Debezium](https://github.com/debezium/debezium)** | [![Debezium Stars](https://img.shields.io/github/stars/debezium/debezium?style=social&color=white)](https://github.com/debezium/debezium/stargazers) | Open-source CDC platform — captures row-level changes from PostgreSQL, MySQL, MongoDB, SQL Server, Oracle, and more. Streams to Kafka via Kafka Connect. | Apache 2.0 | **De facto standard** for database→Kafka change data capture |
 | 2 | **[Redpanda](https://github.com/redpanda-data/redpanda)** | [![Redpanda Stars](https://img.shields.io/github/stars/redpanda-data/redpanda?style=social&color=white)](https://github.com/redpanda-data/redpanda/stargazers) | Kafka-compatible streaming platform in a single C++ binary — no JVM, no ZooKeeper, no KRaft. Built-in schema registry, HTTP proxy, Redpanda Console, `rpk` CLI. | BSL 1.1 (source-available) | High-throughput, low-latency Kafka alternative with simpler ops |
